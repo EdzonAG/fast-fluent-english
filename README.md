@@ -81,7 +81,7 @@ Construye `dist/` y lo prueba con el Chrome instalado: sin scroll horizontal a 3
 
 Las imágenes generadas se suben al repositorio, así que Render no necesita sharp.
 
-El mismo comando genera las vistas previas al compartir (1200×630) en `public/assets/img/og/`: las de cada destino salen de su portada y la de inglés (`fast-english-3d.jpg`) de la foto principal de `/english/` (`assets-originales/english/assets/img/hero/home-office.webp`) con el logo 3D de FAST. WhatsApp y Facebook guardan la vista previa de cada enlace: si cambias la imagen, cambia también el nombre del archivo y su `og:image` para que la vuelvan a leer.
+El mismo comando genera las vistas previas al compartir (1200×630) en `public/assets/img/og/`: las de cada destino (`loreto-mulege-logo.jpg`, `lagos-de-colon-logo.jpg`) salen de su portada con el logo de SpectaCulTours en grande, y la de inglés (`fast-english-logo.jpg`) de la foto principal de `/english/` (`assets-originales/english/assets/img/hero/home-office.webp`) con el logo de FAST en grande. WhatsApp y Facebook guardan la vista previa de cada enlace: si cambias la imagen, cambia también el nombre del archivo y su `og:image` para que la vuelvan a leer.
 
 ## Logos
 
