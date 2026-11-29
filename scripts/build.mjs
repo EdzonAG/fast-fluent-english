@@ -21,7 +21,7 @@ const entorno = { window: {} };
 vm.runInNewContext(readFileSync(join(PUBLICO, "assets", "js", "tours-config.js"), "utf8"), entorno);
 const config = entorno.window.TOURS_CONFIG;
 const ORDEN = config.destinoDestacado === "chiapas" ? ["chiapas", "bcs"] : ["bcs", "chiapas"];
-const OG_DESTINO = { bcs: "loreto-mulege", chiapas: "lagos-de-colon" };
+const OG_DESTINO = { bcs: "loreto-mulege-logo", chiapas: "lagos-de-colon-logo" };
 
 // Ancho aproximado que ocupa cada imagen, para que el navegador elija la variante correcta.
 const COL = "calc(100vw - 48px)";

@@ -128,34 +128,40 @@ for (const [clave, datos] of Object.entries(anterior)) {
 }
 writeFileSync(MANIFIESTO, JSON.stringify(nuevo, null, 1) + "\n");
 
-// Vista previa al compartir (1200x630, ruta fija): recorte inferior que conserva el título de la portada.
+// Vistas previas al compartir (1200x630) con el logo 3D en grande sobre una placa blanca.
+// WhatsApp guarda la imagen de cada enlace: si cambia, cambia también el nombre del archivo
+// (y su og:image / OG_DESTINO en build.mjs) para que la vuelva a leer.
 const OG = join(RAIZ, "public", "assets", "img", "og");
 mkdirSync(OG, { recursive: true });
-for (const nombre of ["loreto-mulege", "lagos-de-colon"]) {
-  await sharp(join(ORIGINALES, "assets", "img", "portadas", `${nombre}.png`))
-    .resize({ width: 1200, height: 630, fit: "cover", position: "bottom" })
-    .jpeg({ quality: 80, mozjpeg: true })
-    .toFile(join(OG, `${nombre}.jpg`));
-}
-// Inglés: la foto que eligió el cliente (la misma de la portada de /english/), sin oscurecer,
-// con el logo 3D de FAST en una placa blanca arriba a la izquierda. Si cambia, cambia el nombre (caché de WhatsApp).
-{
-  const W = 1200, H = 630, alto = 66, padX = 24, padY = 14, x = 36, y = 34;
-  const logo = await sharp(join(RAIZ, "public", "assets", "img", "logos", "fast_3d.webp")).resize({ height: alto }).png().toBuffer();
-  const ancho = (await sharp(logo).metadata()).width;
+const LOGOS = join(RAIZ, "public", "assets", "img", "logos");
+async function tarjeta(base, { logo, alto, x, y, salida, calidad = 84, aire = 1 }) {
+  const padX = Math.round(alto * 0.36 * aire), padY = Math.round(alto * 0.2 * aire), r = Math.round(alto * 0.26 * aire);
+  const img = await sharp(join(LOGOS, logo)).resize({ height: alto }).png().toBuffer();
+  const ancho = (await sharp(img).metadata()).width;
   const bw = ancho + padX * 2, bh = alto + padY * 2;
+  const left = x === "centro" ? Math.round((1200 - bw) / 2) : x;
   const svg = (s) => Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" ${s}</svg>`);
-  const sombra = await sharp(svg(`width="${bw + 40}" height="${bh + 40}"><rect x="20" y="24" width="${bw}" height="${bh}" rx="18" fill="#0a1a4f" opacity=".22"/>`)).blur(8).png().toBuffer();
-  await sharp(join(ORIGINALES, "english", "assets", "img", "hero", "home-office.webp"))
-    .resize(W, H, { fit: "cover", position: "centre" })
+  const sombra = await sharp(svg(`width="${bw + 60}" height="${bh + 60}"><rect x="30" y="38" width="${bw}" height="${bh}" rx="${r}" fill="#0a1a4f" opacity=".28"/>`)).blur(12).png().toBuffer();
+  await base
     .composite([
-      { input: sombra, left: x - 20, top: y - 20 },
-      { input: svg(`width="${bw}" height="${bh}"><rect width="${bw}" height="${bh}" rx="18" fill="#fff"/>`), left: x, top: y },
-      { input: logo, left: x + padX, top: y + padY },
+      { input: sombra, left: left - 30, top: y - 30 },
+      { input: svg(`width="${bw}" height="${bh}"><rect width="${bw}" height="${bh}" rx="${r}" fill="#fff"/>`), left, top: y },
+      { input: img, left: left + padX, top: y + padY },
     ])
-    .jpeg({ quality: 84, mozjpeg: true })
-    .toFile(join(OG, "fast-english-3d.jpg"));
+    .jpeg({ quality: calidad, mozjpeg: true })
+    .toFile(join(OG, salida));
 }
+// Destinos: recorte inferior que conserva el título de la portada; logo de SpectaCulTours arriba al centro.
+for (const nombre of ["loreto-mulege", "lagos-de-colon"]) {
+  const base = sharp(await sharp(join(ORIGINALES, "assets", "img", "portadas", `${nombre}.png`))
+    .resize({ width: 1200, height: 630, fit: "cover", position: "bottom" }).png().toBuffer());
+  await tarjeta(base, { logo: "spectacultours_3d.webp", alto: 96, x: "centro", y: 30, salida: `${nombre}-logo.jpg`, calidad: 82 });
+}
+// Inglés: la foto que eligió el cliente (la misma de la portada de /english/) con el logo de FAST al doble.
+await tarjeta(
+  sharp(join(ORIGINALES, "english", "assets", "img", "hero", "home-office.webp")).resize(1200, 630, { fit: "cover", position: "centre" }),
+  { logo: "fast_3d.webp", alto: 132, x: 28, y: 28, aire: 0.55, salida: "fast-english-logo.jpg" }
+);
 
 const kb = (b) => (b / 1024).toFixed(0).padStart(4);
 const filas = Object.entries(nuevo).map(([clave, d]) => {
