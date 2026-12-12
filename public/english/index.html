@@ -155,9 +155,12 @@
     <!-- Photo collage (Unsplash License photos) -->
     <div class="hero__visual reveal">
       <div class="collage">
-        <figure class="collage__main"><img data-lcp data-sizes="collage-main" src="assets/img/hero/home-office.webp" alt="Smiling student taking an online English class on her laptop in a bright home office" width="1672" height="941"></figure>
-        <figure class="collage__a"><img data-sizes="collage-side" src="assets/img/hero/video-call.jpg" alt="Professional practicing English on a video call" width="800" height="533" loading="lazy"></figure>
-        <figure class="collage__b"><img data-sizes="collage-side" src="assets/img/hero/hello-class.jpg" alt="Student waving hello at the start of a live class" width="800" height="533" loading="lazy"></figure>
+        <!-- Inglés · Foto 1 -->
+        <figure class="collage__main" data-numero="ingles-foto-1"><img data-lcp data-sizes="collage-main" src="assets/img/hero/home-office.webp" alt="Smiling student taking an online English class on her laptop in a bright home office" width="1672" height="941"></figure>
+        <!-- Inglés · Foto 2 -->
+        <figure class="collage__a" data-numero="ingles-foto-2"><img data-sizes="collage-side" src="assets/img/hero/video-call.jpg" alt="Professional practicing English on a video call" width="800" height="533" loading="lazy"></figure>
+        <!-- Inglés · Foto 3 -->
+        <figure class="collage__b" data-numero="ingles-foto-3"><img data-sizes="collage-side" src="assets/img/hero/hello-class.jpg" alt="Student waving hello at the start of a live class" width="800" height="533" loading="lazy"></figure>
       </div>
       <div class="floatcard floatcard--a">
         <img data-sizes="thumb" class="floatcard__thumb" src="assets/img/hero/notes.jpg" alt="" loading="lazy">
@@ -364,39 +367,21 @@
       <h2 data-i18n="video.title">See how a FAST class <em>really</em> works.</h2>
       <p class="section__sub" data-i18n="video.sub">A results-driven methodology: how the FAST system achieves real conversational fluency and professional confidence.</p>
       <div class="vlist" role="tablist">
-        <button class="vlist__item is-active" type="button" data-video="uuOIa1UfVPg">
-          <img src="https://i.ytimg.com/vi/uuOIa1UfVPg/mqdefault.jpg" alt="" loading="lazy" width="120" height="68">
-          <span><b data-i18n="video.v1t">Talking &amp; taking notes</b><small data-i18n="video.v1s">English can give you a better lifestyle</small></span>
-        </button>
-        <button class="vlist__item" type="button" data-video="lX2gAHl-6cw">
-          <img src="https://i.ytimg.com/vi/lX2gAHl-6cw/mqdefault.jpg" alt="" loading="lazy" width="120" height="68">
-          <span><b data-i18n="video.v2t">The FAST method</b><small data-i18n="video.v2s">Results-driven methodology</small></span>
-        </button>
-        <button class="vlist__item" type="button" data-video="adFyhxaN_Ic">
+        <!-- Inglés · Video 1 -->
+        <button class="vlist__item is-active" type="button" data-video="adFyhxaN_Ic" data-numero="ingles-video-1">
           <img src="https://i.ytimg.com/vi/adFyhxaN_Ic/mqdefault.jpg" alt="" loading="lazy" width="120" height="68">
           <span><b data-i18n="video.v3t">A real FAST class</b><small data-i18n="video.v3s">See a session in action</small></span>
         </button>
-        <button class="vlist__item" type="button" data-video="1OD9G-BJtQ0">
+        <!-- Inglés · Video 2 -->
+        <button class="vlist__item" type="button" data-video="1OD9G-BJtQ0" data-numero="ingles-video-2">
           <img src="https://i.ytimg.com/vi/1OD9G-BJtQ0/mqdefault.jpg" alt="" loading="lazy" width="120" height="68">
           <span><b data-i18n="video.v4t">A physician recommends FAST</b><small data-i18n="video.v4s">Why professionals choose us</small></span>
-        </button>
-        <button class="vlist__item" type="button" data-video="2uNlGMMXjrc">
-          <img src="https://i.ytimg.com/vi/2uNlGMMXjrc/mqdefault.jpg" alt="" loading="lazy" width="120" height="68">
-          <span><b data-i18n="video.v7t">Alexis</b><small data-i18n="video.v7s">English for professionals</small></span>
-        </button>
-        <button class="vlist__item" type="button" data-video="fupt-Eew4Do">
-          <img src="https://i.ytimg.com/vi/fupt-Eew4Do/mqdefault.jpg" alt="" loading="lazy" width="120" height="68">
-          <span><b data-i18n="video.v5t">Shopping abroad</b><small data-i18n="video.v5s">English for real-life situations</small></span>
-        </button>
-        <button class="vlist__item" type="button" data-video="w0dtkh3Dz1k">
-          <img src="https://i.ytimg.com/vi/w0dtkh3Dz1k/mqdefault.jpg" alt="" loading="lazy" width="120" height="68">
-          <span><b data-i18n="video.v6t">Learn from home</b><small data-i18n="video.v6s">Understand the songs you love</small></span>
         </button>
       </div>
       <a class="linkbtn" href="https://www.youtube.com/@alaiyom3967" target="_blank" rel="noopener" data-social="youtube"><svg class="i"><use href="#i-youtube"/></svg><span data-i18n="video.channel">More on our YouTube channel</span></a>
     </div>
-    <div class="player reveal" id="player" data-id="uuOIa1UfVPg">
-      <img class="player__thumb" src="https://i.ytimg.com/vi/uuOIa1UfVPg/hqdefault.jpg" alt="FAST English video" loading="lazy">
+    <div class="player reveal" id="player" data-id="adFyhxaN_Ic">
+      <img class="player__thumb" src="https://i.ytimg.com/vi/adFyhxaN_Ic/hqdefault.jpg" alt="FAST English video" loading="lazy">
       <button class="player__play" type="button" aria-label="Play video"><svg class="i"><use href="#i-play"/></svg></button>
     </div>
     <div class="shorts reveal">
@@ -406,13 +391,10 @@
         <p data-i18n="shorts.sub">Meet your teacher and see what FAST is about in a few minutes.</p>
       </div>
       <div class="shorts__list">
-        <button class="short" type="button" data-short="fTUMDZ0_T0U">
+        <!-- Inglés · Video 3 -->
+        <button class="short" type="button" data-short="fTUMDZ0_T0U" data-numero="ingles-video-3">
           <span class="short__media"><img src="https://i.ytimg.com/vi/fTUMDZ0_T0U/oardefault.jpg" alt="" loading="lazy" width="270" height="480"><span class="short__play"><svg class="i"><use href="#i-play"/></svg></span></span>
           <span class="short__cap"><b data-i18n="shorts.1t">A message from Prof. Alaiyo</b><small data-i18n="shorts.1s">Your FAST teacher</small></span>
-        </button>
-        <button class="short" type="button" data-short="4LR9D-b5xMk">
-          <span class="short__media"><img src="https://i.ytimg.com/vi/4LR9D-b5xMk/oardefault.jpg" alt="" loading="lazy" width="270" height="480"><span class="short__play"><svg class="i"><use href="#i-play"/></svg></span></span>
-          <span class="short__cap"><b data-i18n="shorts.2t">FAST English in a minute</b><small data-i18n="shorts.2s">Why learn with FAST</small></span>
         </button>
       </div>
     </div>

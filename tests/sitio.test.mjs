@@ -258,7 +258,7 @@ test("los iframes de YouTube no existen hasta el clic", async () => {
     await p.locator("#ballena [data-video]").first().click();
     await p.waitForSelector("iframe");
     const src = await p.getAttribute("iframe", "src");
-    assert.match(src, /^https:\/\/www\.youtube-nocookie\.com\/embed\/LyiDEUgSIAs\?/);
+    assert.match(src, /^https:\/\/www\.youtube-nocookie\.com\/embed\/8xeYU-N8cb8\?/);
     await p.keyboard.press("Escape");
     await p.waitForTimeout(200);
     assert.equal(await p.locator("iframe").count(), 0, "al cerrar se quita el reproductor");
@@ -375,8 +375,9 @@ test("en el menú los títulos de portada quedan completos y el QR no tapa el te
 
 test("las secciones generales y los videos quedaron en las páginas de destino", async () => {
   const VIDEOS = {
-    "/baja-california-sur/": ["yHEhVtaQTCU", "u6-13JBzBnw", "Jfmey-9Bryg", "YUBHNW9maCE", "LyiDEUgSIAs"],
-    "/chiapas/": ["eMT7oFmcI5Y", "Jn5JNxnwb3E", "fA2r2_qjHhE"],
+    // Solo los 3 mejores videos de cada tour, en orden de numeración (video-1, video-2, video-3).
+    "/baja-california-sur/": ["yHEhVtaQTCU", "u6-13JBzBnw", "8xeYU-N8cb8"],
+    "/chiapas/": ["9zSOX57Ou_A", "eMT7oFmcI5Y", "fA2r2_qjHhE"],
   };
   await conPagina({ width: 1280, height: 800 }, async (p) => {
     for (const [ruta, ids] of Object.entries(VIDEOS)) {
@@ -387,7 +388,7 @@ test("las secciones generales y los videos quedaron en las páginas de destino",
         aSiMisma: [...document.querySelectorAll("#compare a")].filter((a) => a.pathname === location.pathname).length,
         ballena: document.querySelectorAll("#ballena").length,
       }));
-      for (const id of ids) assert.ok(r.ids.includes(id), `${ruta}: falta el video ${id}`);
+      assert.deepEqual([...r.ids].sort(), [...ids].sort(), `${ruta}: deben quedar solo los 3 videos elegidos`);
       assert.deepEqual(r.secciones, [1, 1, 1, 1, 1], ruta);
       assert.equal(r.aSiMisma, 0, `${ruta}: la comparativa no enlaza a la misma página`);
       assert.equal(r.ballena, ruta === "/baja-california-sur/" ? 1 : 0, `${ruta}: ballena`);
@@ -419,21 +420,15 @@ test("portadas enlazadas entre sí, leyenda de autenticidad y videos sin repetir
       assert.equal(new Set(r.ids).size, r.ids.length, `${ruta}: video repetido`);
     }
 
-    // Ballena: leyenda, carrusel de tres en tres y la leyenda también dentro del reproductor.
+    // Ballena: un solo video (bcs-video-3), sin flechas de carrusel, con su leyenda; y la leyenda dentro del reproductor.
     await ir(p, "/baja-california-sur/");
-    const c = await p.evaluate(async () => {
-      const lista = document.querySelector("#ballena-lista");
-      const prev = document.querySelector("[data-rail-prev]");
-      const antes = { prev: prev.disabled, nav: document.querySelector(".rail-nav").hidden };
-      const paso = lista.firstElementChild.getBoundingClientRect().width + parseFloat(getComputedStyle(lista).columnGap);
-      document.querySelector("[data-rail-next]").click();
-      await new Promise((ok) => setTimeout(ok, 900));
-      return { ...antes, avance: lista.scrollLeft / paso, prevDespues: prev.disabled, leyenda: !!document.querySelector("#ballena .autentico") };
-    });
-    assert.equal(c.nav, false, "flechas visibles");
-    assert.equal(c.prev, true, "al inicio no se puede ir atrás");
-    assert.ok(Math.abs(c.avance - 3) < 0.05, `avanza tres videos (${c.avance})`);
-    assert.equal(c.prevDespues, false);
+    const c = await p.evaluate(() => ({
+      videos: document.querySelectorAll("#ballena-lista [data-video]").length,
+      nav: document.querySelector(".rail-nav").hidden,
+      leyenda: !!document.querySelector("#ballena .autentico"),
+    }));
+    assert.equal(c.videos, 1, "un video en la sección de ballena");
+    assert.equal(c.nav, true, "sin flechas con un solo video");
     assert.ok(c.leyenda, "leyenda en la sección de ballena");
     await p.locator("#experience [data-video]").first().click();
     await p.waitForSelector(".overlay__nota");
@@ -444,6 +439,14 @@ test("portadas enlazadas entre sí, leyenda de autenticidad y videos sin repetir
   // Inglés: el video del médico solo una vez (en la lista de videos).
   const html = readFileSync(join(RAIZ, "dist/english/index.html"), "utf8");
   assert.equal(html.match(/data-(play-)?video="1OD9G-BJtQ0"/g)?.length, 1, "video del médico repetido");
+
+  // Numeración para redes: en cada tour y en inglés, video-1..3 y foto-1..3, una vez cada uno.
+  for (const [pagina, pref] of [["baja-california-sur", "bcs"], ["chiapas", "chiapas"], ["english", "ingles"]]) {
+    const h = readFileSync(join(RAIZ, `dist/${pagina}/index.html`), "utf8");
+    const nums = [...h.matchAll(/data-numero="([^"]+)"/g)].map((m) => m[1]).sort();
+    const esperado = ["foto-1", "foto-2", "foto-3", "video-1", "video-2", "video-3"].map((n) => `${pref}-${n}`);
+    assert.deepEqual(nums, esperado, `${pagina}: numeración`);
+  }
 });
 
 test("presupuesto de peso por imagen", () => {

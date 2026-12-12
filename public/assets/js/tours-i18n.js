@@ -115,7 +115,7 @@ window.TOURS_I18N = {
     "h.s1t": "Reserva con €50",
     "h.s1p": "Escríbenos por WhatsApp, elige destino y fechas, y asegura tu lugar.",
     "h.s2t": "1ª reunión por Zoom",
-    "h.s2p": "Seis semanas antes: diseñamos tu ruta juntos. Segundo pago de €200.",
+    "h.s2p": "Seis semanas antes: diseñamos tu ruta juntos. Segundo pago de €300.",
     "h.s3t": "2ª reunión por Zoom",
     "h.s3p": "Dos semanas antes: últimos detalles y el pago restante (€300 Chiapas · €350 BCS).",
     "h.s4t": "Vive el espectáculo",
@@ -194,7 +194,7 @@ window.TOURS_I18N = {
     "c.inc.culture": "Explicaciones arqueológicas y culturales",
     "c.inc.lodge": "Cabañas y comida (junto al fogón)",
     "c.inc.fruit": "Cortas tus propias frutas de la selva",
-    "c.a2": "Una reserva de €50, luego +€200 seis semanas antes (en nuestra 1ª reunión por Zoom) y +€300 dos semanas antes (en la 2ª reunión por Zoom).",
+    "c.a2": "Una reserva de €50, luego +€300 seis semanas antes (en nuestra 1ª reunión por Zoom) y +€300 dos semanas antes (en la 2ª reunión por Zoom).",
     "c.a3": "Sin hoteles y sin multitudes. Te hospedas en cómodas cabañas rústicas con anfitriones locales y comes comida regional casera.",
     "c.cta.title": "¿Listo para la selva? <em>Planeémoslo.</em>",
 
@@ -256,7 +256,7 @@ window.TOURS_I18N = {
     "b.p3p": "Comida regional casera preparada por familias locales — con pescado y mariscos cocinados en la misma playa.",
     "b.inc.culture": "Explicaciones históricas y culturales",
     "b.inc.fish": "Pescado y mariscos cocinados en la playa",
-    "b.a2": "Una reserva de €50, luego +€200 seis semanas antes (en nuestra 1ª reunión por Zoom) y +€350 dos semanas antes (en la 2ª reunión por Zoom).",
+    "b.a2": "Una reserva de €50, luego +€300 seis semanas antes (en nuestra 1ª reunión por Zoom) y +€350 dos semanas antes (en la 2ª reunión por Zoom).",
     "b.a3": "Sin hoteles y sin multitudes: paraíso de playas blancas e islas con anfitriones locales, y comida casera preparada por familias locales.",
     "b.cta.title": "Las islas te esperan. <em>Planeémoslo.</em>"
   },

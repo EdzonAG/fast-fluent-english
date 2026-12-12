@@ -166,16 +166,17 @@ function seccionBallena() {
     `<button type="button"><img data-sizes="ballena" src="/${f.src}" alt="${textoHtml(f.alt.en)}" data-i18n-alt="w.foto.${i}"></button>`
   ).join("\n      ");
   const listaVideos = videos.map((v, i) =>
-    `<li><button class="vcard" type="button" data-video="${v.id}"><span class="vcard__thumb"><img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt=""><span class="tile__play"><svg class="i"><use href="/assets/img/icons.svg#play"/></svg></span></span>` +
+    (v.numero ? `<!-- ${v.numero} -->` : "") +
+    `<li><button class="vcard" type="button" data-video="${v.id}"${v.numero ? ` data-numero="${v.numero}"` : ""}><span class="vcard__thumb"><img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt=""><span class="tile__play"><svg class="i"><use href="/assets/img/icons.svg#play"/></svg></span></span>` +
     `<span class="vcard__body"><span class="sr-only" data-i18n="w.play">Play video:</span> <span data-i18n="w.video.${i}">${textoHtml(v.titulo.en)}</span></span></button></li>`
   ).join("\n      ");
   return `<section class="ballena" id="ballena" aria-labelledby="ballena-frase">
   <div class="container">
     <h2 class="ballena__frase" id="ballena-frase" data-i18n="w.frase">${textoHtml(frase.en)}</h2>
     <p class="autentico"><svg class="i"><use href="/assets/img/icons.svg#camera"/></svg><span data-i18n="t.authentic"><b>All pictures and videos are authentic</b> — taken on our own tours.</span></p>
-    <div class="ballena__fotos" data-gallery data-n="${fotos.length}" role="group" aria-label="Blue whale photos" data-i18n-aria="w.fotos">
+    ${fotos.length ? `<div class="ballena__fotos" data-gallery data-n="${fotos.length}" role="group" aria-label="Blue whale photos" data-i18n-aria="w.fotos">
       ${listaFotos}
-    </div>
+    </div>` : ""}
     <div class="ballena__vhead">
       <h3 id="ballena-videos" data-i18n="w.videos">Blue whale videos</h3>
       <div class="rail-nav" data-rail="ballena-lista" hidden>

@@ -136,7 +136,7 @@ La compresión Brotli la aplica Render sin configuración. Render no instala sha
 - **Archivo único de configuración:** `public/assets/js/tours-config.js`. Tras editarlo, vuelve a construir (Render lo hace al desplegar).
   - `destinoDestacado`: `"bcs"` o `"chiapas"` cambia el destino que va primero en el menú, su `preload` y la tarjeta para redes. **Cambiar a `"chiapas"` en marzo.**
   - `fechas`: una fecha desaparece sola al pasar su día final. Con `destino: "[DESTINO]"` no se muestra destino; escribe el lugar cuando esté definido.
-  - `ballena`: frase, fotos y videos (ID de YouTube y título) en inglés y español.
+  - `ballena`: frase, fotos y videos (ID de YouTube y título) en inglés y español. Solo se muestran `fotos` y `videos`; `fotosOcultas` y `videosOcultos` se guardan para volver a usarlos.
   - `mensajesWhatsApp`: mensajes por contexto. Se envían en español si el visitante eligió español o si su navegador está en español.
   - `qrUrl` y `qrTextos`: adónde lleva el QR y sus textos. El QR es el diseño del cliente (`public/assets/img/qr/`, original en `assets-originales/qr/`) y el enlace va dentro de la imagen: para cambiarlo hay que reemplazar el archivo. `npm test` falla si no coincide con `qrUrl`.
   - También: precios por etapa, tarifas VIP, número de WhatsApp y redes. El total del paquete se calcula solo (reserva + 1er pago + 2º pago).
@@ -152,12 +152,12 @@ La compresión Brotli la aplica Render sin configuración. Render no instala sha
 - Bilingüe EN/ES: abre en inglés si no hay una elección guardada. El botón está en el encabezado de todas las páginas
   y la elección se recuerda entre visitas (`localStorage`); también funciona `?lang=es`.
 - QR flotante, con el diseño del cliente, que se reduce o se quita al pasar sobre títulos y botones, con vista ampliada para escanear.
-- Sección de ballena azul (videos en carrusel con flechas), fechas de tours, mensajes de WhatsApp por contexto y CV de FAST con visor y descarga en PDF.
+- Sección de ballena azul (su video, con flechas de carrusel si hay más de tres), fechas de tours, mensajes de WhatsApp por contexto y CV de FAST con visor y descarga en PDF.
 - Leyenda de autenticidad ("todas las fotos y videos son auténticos") bajo cada grupo de fotos y videos de los tours, y al pie del visor de fotos y del reproductor.
-- Videos de los tours repartidos por tema: en "La experiencia" quedan los principales y los demás van junto a su sección (aves junto a la fauna, comida en "Comida", frutas junto a la lista de frutas).
+- Galerías: cada tour y la página de inglés muestran solo sus 3 mejores videos y 3 mejores fotos, numerados para redes con `data-numero` (`bcs-video-1` … `bcs-foto-3`, `chiapas-…`, `ingles-…`) y un comentario `<!-- … -->` en el HTML. Los archivos de las fotos y videos que ya no se muestran siguen en el repositorio.
 - En la portada de cada destino, enlaces discretos al otro destino y a las clases de inglés.
 - Hero con collage de fotos de aprendizaje en línea (licencia Unsplash) y tarjetas flotantes.
-- 7 videos del canal en la lista del reproductor y 2 shorts verticales debajo de él, que se reproducen en su propia tarjeta 9:16.
+- Inglés: 2 videos en la lista del reproductor y 1 short vertical debajo de él, que se reproduce en su propia tarjeta 9:16.
 - Test de nivel MCER (A1–C2) de 6 preguntas que envía el resultado por WhatsApp.
 - Agenda de Calendly en ventana emergente (sin salir del sitio).
 - Widget de WhatsApp con mensajes rápidos prellenados; botones de planes con mensaje por plan.
